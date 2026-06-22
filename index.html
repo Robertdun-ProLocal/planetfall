@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>PLANETFALL</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== MAIN GAME ===== -->
+  <div id="game" class="hidden">
+    <canvas id="map"></canvas>
+
+    <!-- top status bar -->
+    <div id="topbar" class="panel">
+      <span class="brand">PLANETFALL</span>
+      <span class="stat" id="st-turn">YEAR —</span>
+      <span class="stat" id="st-faction">—</span>
+      <span class="stat" id="st-credits" title="Energy credits">⚡ —</span>
+      <span class="stat" id="st-research" title="Research">🔬 —</span>
+      <span class="spacer"></span>
+      <button id="btn-tech" class="hbtn" title="Research (T)">RESEARCH</button>
+      <button id="btn-bases" class="hbtn" title="Bases (B)">BASES</button>
+      <button id="btn-help" class="hbtn" title="Help (?)">?</button>
+      <button id="btn-menu" class="hbtn" title="Menu (Esc)">MENU</button>
+    </div>
+
+    <!-- research progress under the bar -->
+    <div id="researchbar"><div id="researchfill"></div><span id="researchlabel"></span></div>
+
+    <!-- minimap -->
+    <div id="minimap-wrap" class="panel">
+      <canvas id="minimap"></canvas>
+    </div>
+
+    <!-- selected unit / tile info -->
+    <div id="infopanel" class="panel hidden"></div>
+
+    <!-- base management screen -->
+    <div id="basescreen" class="overlay hidden"></div>
+    <!-- tech tree screen -->
+    <div id="techscreen" class="overlay hidden"></div>
+    <!-- bases list screen -->
+    <div id="baseslist" class="overlay hidden"></div>
+    <!-- generic modal (menu / help / dialogs) -->
+    <div id="modal" class="overlay hidden"></div>
+
+    <!-- end-turn button -->
+    <button id="endturn">END TURN<span class="sub" id="endturn-sub">▶▶</span></button>
+
+    <!-- toast / log -->
+    <div id="log"></div>
+  </div>
+
+  <!-- ===== SETUP / TITLE ===== -->
+  <div id="setup">
+    <div class="stars"></div>
+    <div class="setup-inner">
+      <h1 class="title">PLANETFALL</h1>
+      <p class="subtitle">Begin again, among the stars. // a 4X colonization of Planet</p>
+      <div id="faction-grid"></div>
+      <div class="setup-row">
+        <label>WORLD SIZE
+          <select id="opt-size">
+            <option value="standard">Standard (64×40)</option>
+            <option value="small">Small (48×30)</option>
+            <option value="large">Large (84×52)</option>
+          </select>
+        </label>
+        <label>OCEAN
+          <select id="opt-ocean">
+            <option value="0.42">Average</option>
+            <option value="0.30">Continental</option>
+            <option value="0.55">Water world</option>
+          </select>
+        </label>
+        <label>RIVALS
+          <select id="opt-rivals">
+            <option value="3">3 rivals</option>
+            <option value="1">1 rival</option>
+            <option value="2">2 rivals</option>
+            <option value="4">4 rivals</option>
+            <option value="6">6 rivals</option>
+          </select>
+        </label>
+        <label>SEED
+          <input id="opt-seed" type="text" placeholder="(random)" size="10">
+        </label>
+      </div>
+      <div class="setup-actions">
+        <button id="btn-start" disabled>SELECT A FACTION</button>
+        <button id="btn-load">LOAD SAVE…</button>
+      </div>
+      <p class="hint">Pick a faction, then drop your colony pod onto Planet. Found bases, terraform the land, climb the tech tree, and outlast your rivals.</p>
+    </div>
+    <input id="file-load" type="file" accept=".json,application/json" class="hidden">
+  </div>
+
+<script src="js/rng.js"></script>
+<script src="js/data.js"></script>
+<script src="js/map.js"></script>
+<script src="js/game.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/input.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
